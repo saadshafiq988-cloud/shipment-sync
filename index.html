@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Import Shipment Sync</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%A2%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--soft:#f7f8fa;--tx:#111a2e;--mut:#667085;--bd:#e7eaf0;
+--blue:#7aa2ff;--grn:#12855b;--amb:#e59a1f;--red:#d92d20;--redbg:#fef3f2;--grnbg:#effaf5;--ambbg:#fff8eb;--bluebg:#f1f4f9;
+--t-plan:#eaf1ff;--t-clr:#f3ecff;--t-wh:#e6f6f2;--t-store:#fff1e2;--h-plan:#d3e2ff;--h-clr:#e6d8ff;--h-wh:#cdeee6;--plan:#2457f5;--clr:#7a3ee0;--wh:#007f6d;--store:#c25e00;--team:var(--plan);
+box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body{margin:0;background:#fff;color:var(--tx);font:14px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body[data-team=clr]{--team:var(--clr)}body[data-team=wh]{--team:var(--wh)}body[data-team=store]{--team:var(--store)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 24px}
+h1{font-size:19px;font-weight:700;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:10px}
+h1::before{content:"";width:12px;height:24px;border-radius:4px;background:var(--team)}
+h2{margin:0;font-size:22px}
+nav{display:flex;gap:4px;padding:0 24px;border-bottom:1px solid var(--bd);overflow-x:auto}nav:empty{display:none}
+main{padding:14px 24px 32px;min-width:0}
+button,input,select,textarea{font:inherit;color:var(--tx);background:#fff;border:1px solid var(--bd);border-radius:8px;padding:6px 11px}
+button{cursor:pointer;font-weight:500}button:hover{background:var(--soft)}
+:focus-visible{outline:2px solid var(--team);outline-offset:1px}
+.pri,.pri:hover,button.on,button.on:hover{background:var(--team);border-color:var(--team);color:#fff}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mut);padding:10px 14px;white-space:nowrap}
+nav button:hover{color:var(--tx);background:none}
+nav button.on,nav button.on:hover{background:none;color:var(--team);border-bottom-color:var(--team);font-weight:600}
+.chip{display:inline-block;background:var(--bluebg);color:var(--team);font-weight:600;border-radius:20px;padding:5px 14px;margin-right:6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.views{display:inline-flex;gap:2px;background:var(--bluebg);padding:3px;border-radius:10px}
+.views button{border:0;background:none;padding:5px 14px}
+.views button.on,.views button.on:hover{background:#fff;color:var(--team);box-shadow:0 1px 3px #10182822}
+#q{min-width:240px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 14px}
+.k{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px 16px}
+.k b{display:block;font-size:30px;line-height:1.2;font-weight:700}.k small{color:var(--mut)}
+.k.g b{color:var(--grn)}.k.a b{color:#b26a00}.k.r b{color:var(--red)}
+.kpis button.k{text-align:left}.kpis button.k.sel{border-color:var(--team);box-shadow:inset 0 0 0 1px var(--team)}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:max-content}
+.sheet{overflow:auto;max-height:68vh;border:1px solid var(--bd);border-radius:12px;scrollbar-color:#cbd2de transparent}
+.sheet th,.sheet td{border-bottom:1px solid var(--bd);border-right:1px solid #f0f2f6;padding:5px 6px;text-align:left;white-space:nowrap;background:#fff}
+.sheet th{position:sticky;top:0;z-index:2;background:var(--soft);font-size:12px;font-weight:600;color:var(--mut);padding:10px 6px;box-shadow:inset 0 -2px 0 var(--z,var(--bd))}
+.sheet td input,.sheet td select,.sheet td textarea{border:0;background:transparent;width:100%;box-sizing:border-box;padding:3px 4px;border-radius:5px}
+.sheet td input:enabled:hover,.sheet td select:enabled:hover,.sheet td textarea:enabled:hover{background:var(--bluebg)}
+.sheet :disabled{opacity:1;color:var(--tx)}
+.sheet td.z-plan{background:var(--t-plan)}.sheet td.z-clr{background:var(--t-clr)}.sheet td.z-wh{background:var(--t-wh)}
+.sheet th.z-plan{background:var(--h-plan);color:#1d3f9e}.sheet th.z-clr{background:var(--h-clr);color:#5a2bb0}.sheet th.z-wh{background:var(--h-wh);color:#006455}
+.sec{font-size:16px;font-weight:700;margin:6px 0 10px}.sec:not(:first-child){margin-top:22px}
+.lg{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px;align-items:center;color:var(--mut)}.lg span{border-radius:20px;padding:2px 12px;color:var(--tx);font-weight:600}
+.fz{position:sticky;z-index:1}.sheet th.fz{z-index:3}
+tr.alert td:first-child{box-shadow:inset 3px 0 0 var(--red);color:var(--red);font-weight:700}
+tr.grp td{background:var(--soft);font-weight:600;cursor:pointer;padding:8px 10px}tr.grp span{position:sticky;left:10px}
+.pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600;background:var(--grnbg);color:var(--grn)}
+.pill.r{background:var(--redbg);color:var(--red)}.pill.d{background:var(--bluebg);color:var(--mut)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:170px;overflow-x:auto;padding-top:18px}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:22px;font-size:11px}
+.stk{display:flex;flex-direction:column-reverse;width:16px;border-radius:4px 4px 0 0;overflow:hidden}
+.leg span{display:inline-block;padding:2px 10px;border-radius:20px;margin:8px 6px 0 0;font-size:12px}
+.bar{display:flex;height:20px;border-radius:6px;overflow:hidden;margin:5px 0 12px}.bar div{color:#fff;font-size:12px;text-align:center;line-height:20px}
+.trk,.gauge{background:var(--bluebg);height:10px;border-radius:6px;overflow:hidden}.trk div{background:var(--grn);height:100%}.gauge div{height:100%;background:var(--wh)}
+.row{display:grid;grid-template-columns:130px 1fr 70px;gap:8px;align-items:center;margin:8px 0}
+.bad{color:var(--red);font-weight:600}.ok{color:var(--grn);font-weight:600}.mut{color:var(--mut)}
+.g{position:relative;height:32px;border-bottom:1px solid var(--bd);display:flex}
+.g>button{position:sticky;left:0;z-index:2;width:200px;flex:none;border:0;border-right:1px solid var(--bd);border-radius:0;text-align:left;overflow:hidden;white-space:nowrap;font-size:12px}
+.g i{position:absolute;top:10px;height:12px;border-radius:6px;font-style:normal;font-size:11px;line-height:12px}.g u{position:absolute;top:0;bottom:0;width:2px;background:var(--red)}
+.lanes{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:10px;overflow:auto;max-height:68vh}.lane{background:var(--soft);padding:10px;border-radius:12px}
+.tile{display:block;width:100%;text-align:left;margin-top:8px;border-left:3px solid var(--team);overflow-wrap:anywhere;box-sizing:border-box}.tile.alert{border-left-color:var(--red)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));overflow:auto;max-height:68vh}.cal>div{border:1px solid var(--bd);margin:0 -1px -1px 0;min-height:86px;padding:5px;font-size:12px}.cal .tile{padding:2px 6px;margin-top:4px}
+.side{position:fixed;top:0;bottom:0;right:0;width:min(480px,100%);box-sizing:border-box;overflow:auto;z-index:20;background:#fff;box-shadow:-12px 0 40px #10182826;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.ship{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px;margin-top:10px}.ship.alert{border-top:3px solid var(--red)}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.top>div:first-child{flex:1;min-width:180px;overflow-wrap:anywhere}
+.ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center}.ring span{width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center;font-size:10px}.ring b{display:block;font-size:14px}
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:14px 0;text-align:center;font-size:11px;color:var(--mut)}.track i{display:block;height:5px;border-radius:3px;background:var(--bd)}.track .on{color:var(--tx)}.track .on i{background:var(--team)}
+.flag{display:inline-block;background:var(--redbg);color:var(--red);border-radius:20px;padding:3px 10px;margin:0 6px 6px 0;font-size:12px;font-weight:600}
+.zone{border-left:3px solid var(--z);background:var(--zt,#fff);border-radius:0 10px 10px 0;padding:8px 12px 12px;margin-top:10px}.zone h4{margin:0 0 6px;color:var(--z)}
+.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.f label{font-size:12px;color:var(--mut)}.f label>*{display:block;width:100%;box-sizing:border-box}.f .wide{grid-column:1/-1}
+.login{max-width:340px;margin:10vh auto;display:grid;gap:12px;padding:28px;box-shadow:0 16px 48px #10182814}
+.deck{display:grid;gap:10px}
+.tbl{width:100%;min-width:0}.tbl td,.tbl th{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}.tbl select{min-width:140px}
+.k.g{display:block;height:auto;border-bottom:1px solid var(--bd)}
+@media(max-width:640px){header,main{padding-left:14px;padding-right:14px}nav{padding:0 6px}#q{min-width:0;flex:1 1 100%}}
+a{color:var(--team)}
+.login p{margin:0}
+</style>
+</head><body>
+<header>
+<h1>Import Shipment Sync</h1>
+<div id="who"></div>
+</header>
+<nav id="nav"></nav>
+<main id="app"><p class="mut">Loading…</p></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+const ST=["Yet to dispatch","On Sea","In Process","Arrived"],CL=["Waiting for container grounding and Examination","Under examination","Assessment","Gateout"],TY=["CKD","CKD-TH","CKD-DG","NON CKD"];
+const U=w=>w.reduce((a,s)=>a+(/^CKD/.test(s.type)?+s.units||0:0),0);
+let me=null,ro=false,session=null,pend=true,acc=[],bootErr="";
+let db,dl,ships=[],whs=[],tab="master",month="",whF="",role="plan",loaded=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toLocaleDateString("en-CA");
+const dd=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const can=f=>{const g=GC.find(c=>c[0]===f);return !ro&&(role==="admin"||(g?g[3]:"plan")===role)};
+let flt="",shownRows=[];
+
+let authMode="in",recovery=false;
+const msg=(t,ok)=>{const m=$("#msg");if(m){m.className=ok?"ok":"bad";m.textContent=t}};
+function authView(){
+ const up=authMode==="up",fg=authMode==="forgot";
+ $("#app").innerHTML=`<div class="card login" id="authform"><h2>${recovery?"Set a new password":up?"Create account":fg?"Reset password":"Sign in"}</h2>
+ ${up?'<input id="nm" placeholder="Full name" autocomplete="name">':""}
+ ${recovery?"":'<input id="em" type="email" placeholder="Email" autocomplete="email">'}
+ ${fg?"":`<input id="pw" type="password" placeholder="${recovery?"New password":"Password"}" autocomplete="${up||recovery?"new-password":"current-password"}">`}
+ <button class="pri" id="go">${recovery?"Save password":up?"Create account":fg?"Send reset link":"Sign in"}</button>
+ <div id="msg" class="bad"></div>
+ ${recovery?"":`<div class="mut">${authMode==="in"?'<a href="#" data-am="up">Create an account</a> · <a href="#" data-am="forgot">Forgot password?</a>':'<a href="#" data-am="in">Back to sign in</a>'}</div>`}</div>`;
+ $("#go").onclick=authGo;
+ document.querySelectorAll("#authform input").forEach(i=>i.onkeydown=e=>{e.key==="Enter"&&authGo()});
+ document.querySelectorAll("[data-am]").forEach(l=>l.onclick=e=>{e.preventDefault();authMode=l.dataset.am;authView()});
+}
+async function authGo(){
+ const em=($("#em")||{}).value?.trim(),pw=($("#pw")||{}).value,nm=($("#nm")||{}).value?.trim();
+ msg("");$("#go").disabled=true;
+ try{
+  if(recovery){if(!pw||pw.length<8)throw new Error("Use at least 8 characters.");const{error}=await sb.auth.updateUser({password:pw});if(error)throw error;recovery=false;draw();return}
+  if(!em)throw new Error("Enter your email.");
+  if(authMode==="forgot"){const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});if(error)throw error;msg("Reset link sent. Check your email.",true);return}
+  if(!pw)throw new Error("Enter your password.");
+  if(authMode==="up"){if(!nm)throw new Error("Enter your full name.");if(pw.length<8)throw new Error("Use at least 8 characters for the password.");
+   const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm}}});if(error)throw error;
+   if(!data.session)msg("Account created. Check your email to confirm it, then sign in.",true);return}
+  const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;
+ }catch(e){msg(e.message||String(e))}
+ finally{const g=$("#go");if(g)g.disabled=false}
+}
+const outBtn=()=>{const o=$("#out");if(o)o.onclick=()=>sb.auth.signOut()};
+async function askAccess(){try{const{error}=await sb.rpc("request_access");if(error)throw error;me.requested_at=new Date().toISOString();draw()}catch(e){err(e)}}
+function gate(){
+ if(pend){$("#who").innerHTML="";$("#nav").innerHTML="";$("#app").innerHTML='<p class="mut">Loading…</p>';return false}
+ if(!session||recovery){$("#who").innerHTML="";$("#nav").innerHTML="";document.body.dataset.team="plan";if(!$("#authform"))authView();return false}
+ $("#who").innerHTML=`<span class="mut">${esc(me?me.name||me.email||"":"")}</span> <button id="out">Sign out</button>`;outBtn();
+ if(!me){$("#nav").innerHTML="";$("#app").innerHTML=bootErr?`<p class="bad">Could not load your account: ${esc(bootErr)}</p>`:'<p class="mut">Loading…</p>';return false}
+ if(!me.is_admin&&me.level==="none"){
+  $("#nav").innerHTML="";document.body.dataset.team=me.team||"plan";
+  $("#app").innerHTML=`<div class="card login"><h2>Waiting for approval</h2><p>Your account <b>${esc(me.email||"")}</b> is created. The admin needs to give you access and choose your team. This page unlocks by itself once that is done.</p>${me.requested_at?'<p class="ok">Request sent. The admin will see it.</p>':'<button class="pri" id="reqa">Ask the admin for access</button>'}</div>`;
+  const r=$("#reqa");if(r)r.onclick=askAccess;return false}
+ document.body.dataset.team=["plan","clr","wh","store"].includes(role)?role:"plan";
+ $("#who").innerHTML=`<span class="chip">${esc(TEAMN[role]+(role==="admin"?"":ro?" · can view":" · can edit"))}</span><span class="mut">${esc(me.name||me.email||"")}</span> <button id="out">Sign out</button>`;outBtn();
+ return true}
+const free=s=>s.type==="CKD-DG"?14:21;
+const left=s=>free(s)-Math.max(0,dd(today(),s.eta)*-1);
+const open=s=>s.eta&&s.clearance!=="Gateout";
+const over=s=>open(s)&&left(s)<0;
+function wk(d){const n=+d.slice(8,10);return n<=7?0:n<=14?1:n<=21?2:3}
+function view(){let l=ships.slice();if(month)l=l.filter(s=>(s.eta||"").slice(0,7)===month);if(whF)l=l.filter(s=>s.wh===whF);return l.sort((a,b)=>(a.eta||"9").localeCompare(b.eta||"9")||(a.po||"").localeCompare(b.po||""))}
+function isWarn(s){return !s.wh&&s.eta&&s.status!=="Dispatched"&&dd(today(),s.eta)<=7&&s.clearance!=="Gateout"}
+
+function draw(){
+ if(!gate())return;const pos=[".sheet",".side",".lanes"].map(c=>[c,$(c)?.scrollTop||0,$(c)?.scrollLeft||0]);
+ const tabs=[["master","Shipment sheet"],["arr","Arrival status"],["clr","Clearance status"],["wh","Warehouses"],...(role==="admin"?[["acc","Manage access"]]:[])];
+ $("#nav").innerHTML=tabs.map(t=>`<button class="${tab===t[0]?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("");
+ $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+ if(!loaded){$("#app").innerHTML='<p class="mut">Loading shared data…</p>';return}
+ const months=[...new Set(ships.map(s=>(s.eta||"").slice(0,7)).filter(Boolean))].sort();
+ const bar=tab==="wh"||tab==="acc"?"":`<div class="tools"><label>Month <select id="mf"><option value="">All</option>${months.map(m=>`<option value="${m}" ${m===month?"selected":""}>${monLbl(m)}</option>`).join("")}</select></label>${tab==="master"?`<label>Warehouse <select id="wf"><option value="">All</option>${whs.map(w=>`<option ${w.name===whF?"selected":""}>${esc(w.name)}</option>`).join("")}</select></label>`:""}</div>`;
+ $("#app").innerHTML=bar+note()+({master:master,arr:arrivals,clr:clearanceDash,wh:warehouses,acc:accessPage})[tab]();
+ const mf=$("#mf");if(mf)mf.onchange=e=>{month=e.target.value;draw()};
+ const wf=$("#wf");if(wf)wf.onchange=e=>{whF=e.target.value;draw()};
+ bind();pos.forEach(([c,y,x])=>{const e=$(c);if(e){e.scrollTop=y;e.scrollLeft=x}});
+}
+
+let mode="grid",sel="",q="",cm="",shut={};
+const monLbl=m=>{const[y,mm]=String(m).split("-");return mm?["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][+mm-1]+" - "+y:m};
+const stageOf=s=>!open(s)&&s.eta?4:CL.includes(s.clearance)?3:s.status==="Arrived"?2:s.status==="On Sea"?1:0;
+const flagged=s=>isWarn(s)||over(s);
+const plus=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
+const tile=(s,x)=>`<button class="tile ${flagged(s)?"alert":""}" data-open="${s.id}">${esc(s.po)}${x?`<br><small>${esc(s.model)} · ETA ${esc(s.eta)} · ${esc(s.wh||"no warehouse")}</small>`:""}</button>`;
+const DATEF=["eta","etd","docRecv","shipDocRecv","gdDate","fundDemand","fundCheck","delivery"];
+const GC=[["po","PFI #",190,"plan"],["poNo","PO #",110,"plan"],["type","Type",105,"plan"],["model","Model",120,"plan"],["desc","Description",300,"plan"],["bl","BL # / AWB",150,"plan"],["lc","LC #",130,"plan"],["docRecv","Doc receiving date",150,"plan"],["etd","ETD",135,"plan"],["eta","ETA",135,"plan"],["units","Units",75,"plan"],["status","Status",150,"plan"],["shipDocRecv","Shipping doc received date",165,"clr"],["poParking","PO parking status",150,"clr"],["gdDate","GD filling date",140,"clr"],["clearance","Clearance status",320,"clr"],["fundDemand","Fund demand issue date",165,"clr"],["fundCheck","Fund check received date",165,"clr"],["delivery","Delivery date",140,"clr"],["transport","Transportation",150,"clr"],["port","Arrival port",140,"clr"],["wh","Warehouse",170,"wh"]];
+function grid(l){
+ let n=0,last,h="";
+ l.forEach(s=>{const m=(s.eta||"").slice(0,7)||"No ETA";
+  if(m!==last){last=m;h+=`<tr class="grp" data-grp="${m}"><td colspan="${GC.length+3}"><span>${shut[m]?"▸":"▾"} ${monLbl(m)} (${l.filter(x=>((x.eta||"").slice(0,7)||"No ETA")===m).length})</span></td></tr>`}
+  n++;if(shut[m])return;
+  h+=`<tr class="${flagged(s)?"alert":""}"><td class="fz" style="left:0;min-width:28px">${n}</td><td class="fz" style="left:41px;min-width:52px"><button data-open="${s.id}" title="Open row">💬${s.comments?.length||""}</button></td>${GC.map(([f,,w,z],i)=>`<td class="z-${z}${i?"":" fz"}" ${i?"":'style="left:106px;min-width:190px"'}><div style="width:${w}px">${cell(s,f)}</div></td>`).join("")}<td><span class="pill ${!open(s)?"d":left(s)<0?"r":""}">${!open(s)?"Done":left(s)<0?-left(s)+" over":left(s)+" left"}</span></td></tr>`});
+ return `<div class="sheet"><table><tr><th class="fz" style="left:0">#</th><th class="fz" style="left:41px">Row</th>${GC.map(([,t,,z],i)=>`<th class="z-${z}${i?"":" fz"}" style="--z:var(--${z});${i?"":"left:106px"}">${t}</th>`).join("")}<th>Free days</th></tr>${h}</table></div>`;
+}
+function gantt(l){
+ l=l.filter(s=>s.eta);if(!l.length)return '<p class="mut">No dated shipments.</p>';
+ const a=l.map(s=>s.etd||s.eta).sort()[0],t=today(),b=[t,...l.map(s=>plus(s.eta,free(s)))].sort().pop(),W=12,width=(dd(a,b)+8)*W,x=d=>200+dd(a,d)*W;
+ const bar=(f,to,c,t2)=>`<i style="left:${x(f)}px;width:${Math.max(4,dd(f,to)*W)}px;background:${c}">${t2||""}</i>`;
+ let head="";for(let d=a;d<=b;d=plus(d,7))head+=`<i style="left:${x(d)}px">${d.slice(5)}</i>`;
+ return `<p class="mut">Blue: in transit. Green: free days. Red: exceeded. Red line: today.</p><div class="sheet"><div style="width:${width+200}px"><div class="g"><button>Shipment</button>${head}</div>${l.map(s=>{const end=plus(s.eta,free(s));return `<div class="g"><button data-open="${s.id}">${esc(s.po)}</button>${bar(s.etd||s.eta,s.eta,"var(--plan)")}${bar(s.eta,end,open(s)?"var(--grn)":"var(--mut)")}${over(s)?bar(end,t,"var(--red)","🔥"):""}<u style="left:${x(t)}px"></u></div>`}).join("")}</div></div>`;
+}
+function board(l){return `<div class="lanes">${["Dispatch","At sea","Arrived","In clearance","Gate out"].map((n,i)=>{const w=l.filter(s=>stageOf(s)===i);return `<div class="lane"><b>${n} (${w.length})</b>${w.map(s=>tile(s,1)).join("")}</div>`}).join("")}</div>`}
+function calendar(l){
+ const m=cm||month||today().slice(0,7),first=new Date(m+"-01T00:00:00Z"),days=new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate();
+ let h=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div style="min-height:0"><b>${d}</b></div>`).join("")+"<div></div>".repeat(first.getUTCDay());
+ for(let d=1;d<=days;d++){const k=m+"-"+String(d).padStart(2,"0");h+=`<div>${d}${l.filter(s=>s.eta===k).map(s=>tile(s)).join("")}</div>`}
+ return `<div class="tools"><label>Calendar month <input type="month" id="cm" value="${m}"></label></div><div class="cal">${h}</div>`;
+}
+function panel(){
+ const s=ships.find(x=>x.id===sel);if(!s)return "";
+ return `<aside class="side"><button id="close">Close</button>${ship(s)}<div class="ship"><b>Comments</b>${(s.comments||[]).map(c=>`<p><small class="mut">${esc(c.by)}, ${esc(c.at)}</small><br>${esc(c.text)}</p>`).join("")||'<p class="mut">No comments yet.</p>'}${ro?"":`<input id="ct" placeholder="Write a comment" style="width:100%;box-sizing:border-box"><p><button class="pri" id="post">Post comment</button></p>`}</div></aside>`;
+}
+function master(){
+ const all=view(),F={"":()=>true,wh:isWarn,fd:over},l=all.filter(F[flt]).filter(s=>!q||[s.po,s.poNo,s.bl,s.lc,s.model,s.desc].join(" ").toLowerCase().includes(q.toLowerCase()));shownRows=l;
+ const k=[["","All shipments",""],["wh","No warehouse, ETA within 7 days","r"],["fd","Free days exceeded","r"]].map(([id,n,c])=>`<button class="k ${c} ${flt===id?"sel":""}" data-flt="${id}"><small>${n}</small><b>${all.filter(F[id]).length}</b></button>`).join("");
+ const views=[["grid","Grid"],["gantt","Gantt"],["board","Board"],["cal","Calendar"]].map(([id,n])=>`<button class="${mode===id?"on":""}" data-mode="${id}">${n}</button>`).join("");
+ const tools=(isP()?`<button class="pri" id="up">Upload plan (Excel)</button><input type="file" id="file" accept=".xlsx,.xls" hidden><button id="tpl">Excel template</button><button id="add">Add row</button>`:"")+`<button id="exp">Export to Excel</button>`;
+ const legend=mode==="grid"?`<p class="lg">Column colours: <span style="background:var(--h-plan)">Import Planning</span><span style="background:var(--h-clr)">Clearance</span><span style="background:var(--h-wh)">Warehouse</span></p>`:"";
+ return `<div class="kpis">${k}</div><div class="tools"><span class="views">${views}</span><input id="q" placeholder="Search PFI, PO, BL, model" value="${esc(q)}">${tools}</div>${legend}${{grid,gantt,board,cal:calendar}[mode](l)}${panel()}`;
+}
+function ship(s){
+ const n=free(s),x=s.eta?left(s):n,d=s.eta?dd(today(),s.eta):0,done=!open(s);
+ const stage=done?4:CL.includes(s.clearance)?3:s.status==="Arrived"?2:s.status==="On Sea"?1:0;
+ const col=x<0?"var(--red)":x<=3?"var(--amb)":"var(--grn)";
+ const flags=[isWarn(s)&&"No warehouse assigned",over(s)&&`Free days exceeded by ${-x}`].filter(Boolean);
+ const zone=(c,t,h)=>`<div class="zone" style="--z:var(--${c});--zt:var(--t-${c})"><h4>${t}</h4><div class="f">${h}</div></div>`;
+ const f=(k,t,w)=>`<label class="${w||""}">${t}${cell(s,k)}</label>`;
+ return `<article class="ship ${flags.length?"alert":""}">
+ <div class="top"><div><b>${esc(s.po)}</b><div>${esc(s.model)} · ${esc(s.type)}</div></div>
+ <div>ETA <b>${esc(s.eta)}</b><div class="mut">${d>0?"in "+d+" days":d<0?-d+" days ago":"today"}</div></div>
+ <div class="ring" style="background:conic-gradient(${col} ${done?100:Math.max(0,x)/n*100}%,var(--bd) 0)"><span>${done?"<b>Done</b>":`<b>${Math.abs(x)}</b>${x<0?"days over":"of "+n+" free"}`}</span></div></div>
+ <div class="track">${["Dispatch","At sea","Arrived","In clearance","Gate out"].map((t,i)=>`<div class="${i<=stage?"on":""}"><i></i>${t}</div>`).join("")}</div>
+ ${flags.map(t=>`<span class="flag">${t}</span>`).join("")}
+ ${zone("plan","Import Planning",f("po","PFI #")+f("poNo","PO #")+f("type","Type")+f("model","Model")+f("desc","Description","wide")+f("bl","BL # / AWB")+f("lc","LC #")+f("docRecv","Doc receiving date")+f("etd","ETD")+f("eta","ETA")+f("units","Units")+f("status","Status"))}
+ ${zone("clr","Clearance",f("shipDocRecv","Shipping doc received date")+f("poParking","PO parking status")+f("gdDate","GD filling date")+f("clearance","Clearance status","wide")+f("fundDemand","Fund demand issue date")+f("fundCheck","Fund check received date")+f("delivery","Delivery date")+f("transport","Transportation")+f("port","Arrival port")+`<label>Free days allowed<input disabled value="${n}"></label>`)}
+ ${zone("wh","Warehouse",f("wh","Assigned warehouse"))}
+ ${isP()?`<p><button data-del="${s.id}">Delete shipment</button></p>`:""}</article>`;
+}
+function cell(s,f){
+ const v=s[f]??"",a=`data-id="${s.id}" data-f="${f}" ${can(f)?"":"disabled"}`;
+ const o={type:TY,status:ST,clearance:CL,wh:whs.map(w=>w.name)}[f];
+ if(o)return `<select ${a}>${f==="wh"?'<option value="">Not assigned</option>':f==="clearance"?'<option value="">Select status</option>':""}${o.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("")}</select>`;
+ if(f==="desc")return `<textarea ${a} rows="1">${esc(v)}</textarea>`;
+ return `<input ${a} value="${esc(v)}" type="${DATEF.includes(f)?"date":f==="units"?"number":"text"}">`;
+}
+function stackBar(items){const t=items.reduce((a,b)=>a+b[1],0)||1;return `<div class="bar">${items.filter(i=>i[1]).map(i=>`<div style="width:${i[1]/t*100}%;background:${i[2]}">${i[1]}</div>`).join("")}</div>`}
+const SC={"Arrived":"var(--grn)","On Sea":"var(--blue)","Yet to dispatch":"var(--amb)","In Process":"var(--amb)"};
+function arrivalsCore(){
+ const l=view(),n=l.length,u=U(l),c=s=>l.filter(x=>x.status===s);
+ const days={};l.forEach(s=>{(days[s.eta]=days[s.eta]||[]).push(s)});
+ const ks=Object.keys(days).sort(),mx=Math.max(1,...ks.map(k=>days[k].length));
+ const chart=ks.map(k=>`<div class="col">${days[k].length}<div class="stk">${ST.map(st=>{const x=days[k].filter(s=>s.status===st).length;return x?`<div style="height:${x/mx*120}px;background:${SC[st]}"></div>`:""}).join("")}</div>${k.slice(8)}</div>`).join("");
+ const wkk=[0,1,2,3].map(i=>{const w=l.filter(s=>s.eta&&wk(s.eta)===i);return [w.length,U(w)]}),wl=["1 to 7","8 to 14","15 to 21","22 to end"],wc=["soft","soft","soft","soft"];
+ const types=TY.map(t=>{const w=l.filter(s=>s.type===t);return `<div><b>${t} · ${w.length}</b>${stackBar(ST.map(st=>[st,w.filter(s=>s.status===st).length,SC[st]]))}</div>`}).join("");
+ const busy=ks.length?ks.reduce((a,b)=>days[b].length>days[a].length?b:a):"-";
+ return `<div class="kpis"><div class="k"><small>SHIPMENTS</small><b>${n}</b><small>ETA in month</small></div><div class="k"><small>UNITS</small><b>${u.toLocaleString()}</b></div><div class="k g"><small>ARRIVED</small><b>${c("Arrived").length}</b><small>at plant or port</small></div><div class="k"><small>ON SEA</small><b>${c("On Sea").length}</b><small>${U(c("On Sea")).toLocaleString()} units</small></div><div class="k a"><small>YET TO DISPATCH / IN PROCESS</small><b>${c("Yet to dispatch").length+c("In Process").length}</b></div></div>
+ <div class="grid"><div class="card"><h3>Shipments by ETA day</h3><div class="chart">${chart||'<span class="mut">No data</span>'}</div><div class="leg"><span style="background:var(--grn);color:#fff">Arrived</span><span style="background:var(--blue);color:#fff">On Sea</span><span style="background:var(--amb)">Yet to dispatch / In process</span></div></div>
+ <div class="card"><h3>Shipments by type and status</h3>${types}<p class="mut">Busiest day: ${busy} (${ks.length?days[busy].length:0} shipments)</p></div></div>
+ <div class="card"><h3>Arrivals by week</h3><div class="kpis">${wkk.map((w,i)=>`<div class="k" style="background:var(--${wc[i]})"><b>${w[0]}</b><small>shipments ETA ${wl[i]}<br>${w[1].toLocaleString()} units</small></div>`).join("")}</div></div>`;
+}
+
+function warehouseCards(){
+ const t=today(),ed=isW()?"":"disabled";
+ const cards=whs.map(w=>{
+  const inc=ships.filter(s=>s.wh===w.name&&s.status!=="Arrived"&&s.eta>=t),here=ships.filter(s=>s.wh===w.name&&s.status==="Arrived"&&open(s)).length;
+  const u=[0,0,0,0];inc.forEach(s=>u[Math.min(3,Math.max(0,Math.floor((dd(t,s.eta)-1)/7)))]+=+s.units||0);
+  const tot=u.reduce((a,b)=>a+b),cap=+w.capacity||0,rem=cap-(+w.stock||0);
+  const f=(k,n,type)=>`<label>${n}<input type="${type||"text"}" data-w="${w.id}" data-f="${k}" value="${esc(w[k])}" ${ed}></label>`;
+  return `<article class="ship"><div class="zone" style="--z:var(--wh)"><div class="f">${f("name","Warehouse name")+f("location","Location")+f("incharge","Person in charge")+f("capacity","Capacity (units)","number")+f("stock","Current stock (units)","number")}</div></div>
+  <div class="gauge"><div style="width:${cap?Math.min(100,(+w.stock||0)/cap*100):0}%"></div></div>
+  <p>Remaining <b>${rem}</b>. Incoming <b>${tot}</b>. Arrived, awaiting dispatch: <b>${here}</b> shipments. <span class="${tot>rem?"bad":"ok"}">${tot>rem?"Over by "+(tot-rem):"Space OK"}</span></p>
+  <p class="mut">Incoming units, days 1-7: ${u[0]}, 8-14: ${u[1]}, 15-21: ${u[2]}, 22+: ${u[3]}</p>
+  ${ed?"":`<button data-delw="${w.id}">Delete warehouse</button>`}</article>`}).join("");
+ return `${ed?"":'<div class="tools"><button class="pri" id="addw">Add warehouse</button></div>'}<div class="deck">${cards||'<p class="mut">No warehouses yet. The Warehouse team adds them here.</p>'}</div>`;
+}
+function bind(){
+ const on=(sel_,ev,fn)=>document.querySelectorAll(sel_).forEach(e=>e[ev]=()=>fn(e));
+ on("[data-mode]","onclick",e=>{mode=e.dataset.mode;draw()});
+ on("[data-open]","onclick",e=>{sel=e.dataset.open;draw()});
+ on("[data-grp]","onclick",e=>{shut[e.dataset.grp]^=1;draw()});
+ on("#close","onclick",()=>{sel="";draw()});
+ on("#q","onchange",e=>{q=e.value;draw()});
+ on("#cm","onchange",e=>{cm=e.value;draw()});
+  on("#post","onclick",async()=>{const t=$("#ct").value.trim(),s=ships.find(x=>x.id===sel);if(!t||!s)return;$("#ct").value="";const{error}=await sb.from("comments").insert({shipment_id:sel,body:t,by_name:authorName()});if(error)return err(error);sched()});
+ document.querySelectorAll("[data-id][data-f]").forEach(el=>el.onchange=()=>{let v=el.value;if(DATEF.includes(el.dataset.f))v=norm(v);db.doc("shipments/"+el.dataset.id).update({[el.dataset.f]:v}).catch(err)});
+ document.querySelectorAll("[data-w]").forEach(el=>el.onchange=async()=>{const k=el.dataset.f,w=whs.find(x=>x.id===el.dataset.w),old=w.name,v=el.type==="number"?+el.value:el.value.trim();
+  if(k==="name"&&(!v||whs.some(x=>x!==w&&x.name===v))){el.value=old;return}
+  try{await db.doc("warehouses/"+w.id).update({[k]:v});if(k==="name")await moveWh(old,v)}catch(e){err(e)}});
+ document.querySelectorAll("[data-flt]").forEach(b=>b.onclick=()=>{flt=b.dataset.flt;draw()});
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(b.dataset.c){db.doc("shipments/"+b.dataset.del).delete().catch(err)}else{b.dataset.c=1;b.textContent="Sure?"}});
+ document.querySelectorAll("[data-delw]").forEach(b=>b.onclick=()=>{if(b.dataset.c){const w=whs.find(x=>x.id===b.dataset.delw);moveWh(w.name,"").then(()=>db.doc("warehouses/"+w.id).delete()).catch(err)}else{b.dataset.c=1;b.textContent="Sure?"}});
+  const add=$("#add");if(add)add.onclick=()=>{const id=crypto.randomUUID();db.doc("shipments/"+id).set({po:"New",type:"CKD",eta:month?month+"-15":today(),units:0,status:"Yet to dispatch"}).catch(err)};
+  const aw=$("#addw");if(aw)aw.onclick=()=>{const id=crypto.randomUUID();let n=whs.length+1;while(whs.some(w=>w.name==="Warehouse "+n))n++;db.doc("warehouses/"+id).set({name:"Warehouse "+n,capacity:0,stock:0}).catch(err)};
+ const up=$("#up"),f=$("#file");if(up){up.onclick=()=>f.click();f.onchange=()=>{f.files[0]&&importXlsx(f.files[0]);f.value=""}}
+ bindAcc();const tp=$("#tpl");if(tp)tp.onclick=templateXlsx;const ex=$("#exp");if(ex)ex.onclick=exportXlsx;
+}
+async function moveWh(){}
+function err(e){console.error(e);alert("Could not save: "+(e&&e.message||e));sched()}
+const IMP=[["po","PFI #"],["poNo","PO #"],["type","Type"],["model","Model"],["desc","Description"],["bl","BL # / AWB"],["lc","LC #"],["docRecv","Doc receiving date"],["etd","ETD"],["eta","ETA"],["units","Units"],["status","Status"]];
+const MONS={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function norm(d){d=String(d||"").trim();if(/^\d{5}$/.test(d)&&window.XLSX){const c=XLSX.SSF.parse_date_code(+d);return c.y+"-"+String(c.m).padStart(2,"0")+"-"+String(c.d).padStart(2,"0")}let m=d.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);if(m)return m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");
+ m=d.match(/^(\d{1,2})[ \/-]([A-Za-z]{3})[a-z]*[ \/-](\d{2}|\d{4})$/);if(m&&MONS[m[2].toLowerCase()])return (m[3].length==2?"20"+m[3]:m[3])+"-"+String(MONS[m[2].toLowerCase()]).padStart(2,"0")+"-"+m[1].padStart(2,"0");return d}
+function needX(){if(window.XLSX)return true;alert("The Excel library could not load. Check the internet connection and reload the page.");return false}
+async function saveFile(name,buf){
+ if(dl){try{await dl.save({filename:name,data:buf});return}catch(e){if(e&&e.code==="declined")return}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([buf],{type:"application/octet-stream"}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function widths(w){return w.map(x=>({wch:Math.max(10,Math.round(x/7))}))}
+async function templateXlsx(){
+ if(!needX())return;
+ const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([IMP.map(c=>c[1])]);ws["!cols"]=widths(IMP.map(()=>140));
+ XLSX.utils.book_append_sheet(wb,ws,"Shipments");
+ const notes=[["Column","What to enter"],["PFI #","Required. One row per shipment."],["Type",TY.join(", ")],["Status",ST.join(", ")],["Dates","Use a date format, for example 2026-12-20"],["Units","Number only"],["Clearance and warehouse columns","Filled in by the Clearance and Warehouse teams in the app"]];
+ const w2=XLSX.utils.aoa_to_sheet(notes);w2["!cols"]=[{wch:32},{wch:70}];XLSX.utils.book_append_sheet(wb,w2,"Notes");
+ await saveFile("shipment-plan-template.xlsx",XLSX.write(wb,{bookType:"xlsx",type:"array"}))}
+async function exportXlsx(){
+ if(!needX())return;
+ const rows=shownRows.length?shownRows:view();
+ const head=[...GC.map(c=>c[1]),"Free days left"];
+ const data=rows.map(s=>[...GC.map(([f])=>f==="units"?(+s.units||0):(s[f]??"")),!open(s)?"Done":left(s)]);
+ const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([head,...data]);ws["!cols"]=widths([...GC.map(c=>c[2]),100]);ws["!freeze"]={xSplit:1,ySplit:1};ws["!autofilter"]={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:data.length,c:head.length-1}})};
+ XLSX.utils.book_append_sheet(wb,ws,"Shipments");
+ await saveFile("shipments-"+today()+".xlsx",XLSX.write(wb,{bookType:"xlsx",type:"array"}))}
+function sheetRows(ws){
+ const r=XLSX.utils.decode_range(ws["!ref"]||"A1:A1"),out=[];
+ for(let R=r.s.r;R<=r.e.r;R++){const row=[];for(let C=r.s.c;C<=r.e.c;C++){const c=ws[XLSX.utils.encode_cell({r:R,c:C})];let v="";
+  if(c){if(c.t==="n"&&c.z&&XLSX.SSF.is_date(c.z)){const d=XLSX.SSF.parse_date_code(c.v);v=d.y+"-"+String(d.m).padStart(2,"0")+"-"+String(d.d).padStart(2,"0")}else v=String(c.v??"").trim()}
+  row.push(v)}out.push(row)}return out}
+async function importXlsx(file){
+ if(!needX())return;
+ let rows;try{const wb=XLSX.read(await file.arrayBuffer(),{type:"array",cellNF:true});rows=sheetRows(wb.Sheets[wb.SheetNames[0]])}catch(e){return alert("Could not read this file. Use the Excel template.")}
+ const key=t=>String(t).toLowerCase().replace(/[^a-z]/g,""),h=rows[0].map(key);
+ if(!h.includes("pfi"))return alert("The first row must have the template headings, starting with PFI #. Download the Excel template and copy your data into it.");
+ const g=(r,f)=>{const i=h.indexOf(key(IMP.find(c=>c[0]===f)[1]));return i<0?"":(r[i]||"").trim()};
+ const data=rows.slice(1).filter(r=>g(r,"po"));
+ if(!data.length)return alert("No rows with a PFI # were found.");
+ if(!confirm("Add "+data.length+" shipments to the shared master sheet?"))return;
+ const out=data.map(r=>{const st=g(r,"status"),ty=g(r,"type");return toRow({po:g(r,"po"),poNo:g(r,"poNo"),model:g(r,"model"),desc:g(r,"desc"),bl:g(r,"bl"),lc:g(r,"lc"),docRecv:norm(g(r,"docRecv")),etd:norm(g(r,"etd")),eta:norm(g(r,"eta")),type:TY.includes(ty)?ty:"CKD",units:+g(r,"units")||0,status:ST.includes(st)?st:"Yet to dispatch"})});
+ for(let i=0;i<out.length;i+=200){const{error}=await sb.from("shipments").insert(out.slice(i,i+200));if(error)return err(error)}
+ sched()}
+
+const SB_URL="https://rvbbwcmkbtobbeuquvvu.supabase.co",SB_KEY="sb_publishable_AyS5zj6pHNGfmtVd5Bxe7g_IxbwSgvU";
+const sb=window.supabase?supabase.createClient(SB_URL,SB_KEY):null;
+const MAP={po:"po",poNo:"po_no",type:"type",model:"model",desc:"descr",bl:"bl",lc:"lc",docRecv:"doc_recv",etd:"etd",eta:"eta",units:"units",status:"status",shipDocRecv:"ship_doc_recv",poParking:"po_parking",gdDate:"gd_date",clearance:"clearance",fundDemand:"fund_demand",fundCheck:"fund_check",delivery:"delivery",transport:"transport",port:"port",wh:"wh"};
+function fromRow(r,c){const s={id:r.id,comments:c||[]};for(const k in MAP)s[k]=r[MAP[k]]??"";s.units=+r.units||0;s.freeDays=7;return s}
+function toRow(d){const o={};for(const k in d){if(!MAP[k])continue;let v=d[k];
+ if(k==="units")v=+v||0;else if(DATEF.includes(k))v=/^\d{4}-\d{2}-\d{2}$/.test(String(v||""))?v:null;else if(v===""||v===undefined)v=k==="po"?"":null;o[MAP[k]]=v}return o}
+function wrow(d){const o={};for(const k of["name","location","incharge","capacity","stock"]){if(!(k in d))continue;let v=d[k];if(k==="capacity"||k==="stock")v=+v||0;else if(typeof v==="string")v=v.trim();if(k!=="name"&&v==="")v=null;o[k]=v}return o}
+db={doc:p=>{const[c,id]=p.split("/"),ship=c==="shipments",cv=d=>ship?toRow(d):wrow(d);return{
+ set:async d=>{const{error}=await sb.from(c).upsert({id,...cv(d)});if(error)throw error;sched()},
+ update:async d=>{const{data,error}=await sb.from(c).update(cv(d)).eq("id",id).select("id");if(error)throw error;if(!data||!data.length)throw new Error("You do not have permission to change this.");const x=(ship?ships:whs).find(x=>x.id===id);x&&Object.assign(x,d);sched()},
+ delete:async()=>{const{data,error}=await sb.from(c).delete().eq("id",id).select("id");if(error)throw error;if(!data||!data.length)throw new Error("You do not have permission to delete this.");sched()}}}};
+async function loadAll(){
+ const[sh,wh,cm,pf]=await Promise.all([
+  sb.from("shipments").select("*").order("eta",{ascending:true,nullsFirst:false}).limit(5000),
+  sb.from("warehouses").select("*").order("name"),
+  sb.from("comments").select("id,shipment_id,body,by_name,created_at").order("created_at").limit(5000),
+  me.is_admin?sb.from("profiles").select("*").order("created_at"):Promise.resolve({data:[]})]);
+ for(const r of[sh,wh,cm,pf])if(r.error){console.error(r.error);return}
+ const by={};(cm.data||[]).forEach(c=>(by[c.shipment_id]=by[c.shipment_id]||[]).push({text:c.body,by:c.by_name,at:(c.created_at||"").slice(0,10)}));
+ ships=sh.data.map(r=>fromRow(r,by[r.id]));
+ whs=wh.data.map(r=>({id:r.id,name:r.name,location:r.location??"",incharge:r.incharge??"",capacity:r.capacity,stock:r.stock}));
+ acc=pf.data||[]}
+let rt,pt,chan=null;
+function sched(){clearTimeout(rt);rt=setTimeout(async()=>{if(!me)return;await loadAll();refresh()},200)}
+function startLive(){if(chan)return;chan=sb.channel("live-sync");
+ ["shipments","warehouses","comments"].forEach(t=>chan.on("postgres_changes",{event:"*",schema:"public",table:t},()=>sched()));
+ chan.on("postgres_changes",{event:"*",schema:"public",table:"profiles"},()=>{clearTimeout(pt);pt=setTimeout(()=>sync(true),300)});
+ chan.subscribe()}
+function stopLive(){if(chan){sb.removeChannel(chan);chan=null}}
+async function sync(soft){
+ if(!session)return;
+ const{data,error}=await sb.from("profiles").select("*").eq("id",session.user.id).maybeSingle();
+ if(error||!data){bootErr=error?error.message:"No profile found for this account.";me=null;pend=false;loaded=true;draw();return}
+ bootErr="";me=data;setRole();
+ if(me.is_admin||me.level!=="none"){await loadAll();startLive()}else stopLive();
+ loaded=true;pend=false;if(soft)refresh();else draw()}
+async function start(){
+ if(!sb){pend=false;$("#app").innerHTML='<p class="bad">Could not load the Supabase library. Check the internet connection and reload.</p>';return}
+ sb.auth.onAuthStateChange((ev,s)=>{
+  if(ev==="PASSWORD_RECOVERY")recovery=true;
+  const was=session&&session.user.id;session=s;
+  if(!s){me=null;loaded=false;ships=[];whs=[];acc=[];stopLive();pend=false;draw();return}
+  if(s.user.id!==was){pend=false;me=null;setTimeout(()=>sync(false),0)}
+  else if(recovery)draw()})}
+function refresh(){const a=document.activeElement;if(a&&a.closest&&a.closest("#app")&&/INPUT|TEXTAREA/.test(a.tagName)&&a.type!=="file"&&a.value!==a.defaultValue)return;draw()}
+const hasPO=s=>!!String(s.poNo||"").trim();
+function arrivals(){const l=view();return '<div class="sec">Arrivals</div>'+arrivalsCore()+'<div class="sec">Model wise</div>'+modelSection(l)+'<div class="sec">PO status</div>'+poSection(l)}
+function poSection(l){
+ const n=l.length,cr=l.filter(hasPO).length;
+ const type=t=>{const w=l.filter(s=>s.type===t),c=w.filter(hasPO).length;
+  return `<div class="card"><h3>${t}</h3><div class="mut">${U(w).toLocaleString()} units</div><div style="font-size:30px;font-weight:700">${c} / ${w.length}</div><div class="mut">POs created</div><div class="bar"><div style="width:${w.length?c/w.length*100:0}%;background:var(--grn)"></div><div style="flex:1;background:var(--red)"></div></div>${ST.map(st=>{const x=w.filter(s=>s.status===st);return x.length?`<div class="mut">${st} · ${x.filter(hasPO).length} created · ${x.filter(s=>!hasPO(s)).length} open</div>`:""}).join("")}</div>`};
+ return `<div class="kpis"><div class="k g"><small>PO CREATED</small><b>${cr}</b><small>of ${n} · ${n?Math.round(cr/n*100):0}%</small></div><div class="k r"><small>NOT CREATED</small><b>${n-cr}</b><small>shipments without a PO #</small></div></div><div class="grid">${TY.map(type).join("")}</div>`}
+
+const CLS=["Not started",...CL],CC={"Not started":"#98a2b3","Waiting for container grounding and Examination":"var(--amb)","Under examination":"var(--blue)","Assessment":"var(--clr)","Gateout":"var(--grn)"};
+const cst=s=>CL.includes(s.clearance)?s.clearance:"Not started";
+function colChart(cols,keys,colors,minw){
+ const mx=Math.max(1,...cols.map(c=>keys.reduce((a,k)=>a+(c.c[k]||0),0)));
+ return cols.map(c=>{const t=keys.reduce((a,k)=>a+(c.c[k]||0),0);return `<div class="col" style="min-width:${minw}px">${t.toLocaleString()}<div class="stk">${keys.map(k=>c.c[k]?`<div style="height:${c.c[k]/mx*120}px;background:${colors[k]}"></div>`:"").join("")}</div><span title="${esc(c.l)}" style="max-width:${minw+30}px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.l)}</span></div>`}).join("")}
+const pills=(keys,colors,dark)=>`<div class="leg">${keys.map(k=>`<span style="background:${colors[k]};${dark&&dark.includes(k)?"":"color:#fff"}">${esc(k)}</span>`).join("")}</div>`;
+
+function clearanceCore(){
+ const l=view(),n=l.length,op=l.filter(open),cnt=k=>l.filter(s=>cst(s)===k).length;
+ const ports={};l.forEach(s=>{const k=(s.port||"").trim()||"Not set";(ports[k]=ports[k]||[]).push(s)});
+ const pk=Object.keys(ports).sort((a,b)=>ports[b].length-ports[a].length);
+ const chart=colChart(pk.map(k=>({l:k,c:CLS.reduce((o,c)=>(o[c]=ports[k].filter(s=>cst(s)===c).length,o),{})})),CLS,CC,46);
+ const types=TY.map(t=>{const w=l.filter(s=>s.type===t);return `<div><b>${t} · ${w.length}</b>${stackBar(CLS.map(c=>[c,w.filter(s=>cst(s)===c).length,CC[c]]))}</div>`}).join("");
+ const steps=[["shipDocRecv","Shipping docs received"],["gdDate","GD filed"],["fundDemand","Fund demand issued"],["fundCheck","Fund check received"],["delivery","Delivered"]].map(([f,t])=>{const x=l.filter(s=>String(s[f]||"").trim()).length;return `<div class="row"><span>${t}</span><div class="trk"><div style="width:${n?x/n*100:0}%"></div></div><span>${x} of ${n}</span></div>`}).join("");
+ const ex=op.filter(over).length,low=op.filter(s=>!over(s)&&left(s)<=3).length,ok=op.length-ex-low;
+ const trans={};l.forEach(s=>{const k=(s.transport||"").trim();if(k)trans[k]=(trans[k]||0)+1});
+ const busy=pk.filter(k=>k!=="Not set")[0];
+ return `<div class="sec">Clearance</div><div class="kpis"><div class="k"><small>SHIPMENTS</small><b>${n}</b><small>ETA in month</small></div><div class="k a"><small>NOT STARTED</small><b>${cnt("Not started")}</b></div><div class="k"><small>IN CLEARANCE</small><b>${cnt(CL[0])+cnt(CL[1])+cnt(CL[2])}</b><small>${cnt(CL[0])} waiting · ${cnt(CL[1])} examination · ${cnt(CL[2])} assessment</small></div><div class="k g"><small>GATEOUT</small><b>${cnt("Gateout")}</b></div><div class="k r"><small>FREE DAYS EXCEEDED</small><b>${ex}</b></div></div>
+ <div class="grid"><div class="card"><h3>Shipments by arrival port</h3><div class="chart">${chart||'<span class="mut">No data</span>'}</div>${pills(CLS,CC)}<p class="mut">Busiest port: ${busy?esc(busy)+" ("+ports[busy].length+" shipments)":"-"}</p></div>
+ <div class="card"><h3>Shipments by type and clearance status</h3>${types}</div></div>
+ <div class="grid"><div class="card"><h3>Clearance steps completed</h3>${steps}</div>
+ <div class="card"><h3>Free days position (${op.length} open shipments)</h3><div class="kpis"><div class="k r"><b>${ex}</b><small>exceeded</small></div><div class="k a"><b>${low}</b><small>3 days or less left</small></div><div class="k g"><b>${ok}</b><small>more than 3 days left</small></div></div>${Object.keys(trans).length?`<h3>Transportation</h3>${Object.entries(trans).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div class="trk"><div style="width:${v/n*100}%"></div></div><span>${v}</span></div>`).join("")}`:'<p class="mut">Transportation will show here once the Clearance team fills it in.</p>'}</div></div>`}
+
+const WKS=["Days 1-7","Days 8-14","Days 15-21","Days 22+"],WC={"Days 1-7":"var(--blue)","Days 8-14":"var(--plan)","Days 15-21":"var(--clr)","Days 22+":"var(--amb)"};
+function whStats(w){const t=today(),inc=ships.filter(s=>s.wh===w.name&&s.status!=="Arrived"&&s.eta>=t),u={};WKS.forEach(k=>u[k]=0);inc.forEach(s=>u[WKS[Math.min(3,Math.max(0,Math.floor((dd(t,s.eta)-1)/7)))]]+=+s.units||0);return{u,tot:Object.values(u).reduce((a,b)=>a+b,0),cap:+w.capacity||0,stock:+w.stock||0}}
+function whDash(){
+ const st=whs.map(w=>({w,...whStats(w)})),cap=st.reduce((a,x)=>a+x.cap,0),stock=st.reduce((a,x)=>a+x.stock,0),inc=st.reduce((a,x)=>a+x.tot,0);
+ const noWh=ships.filter(s=>open(s)&&!s.wh).length,assigned=ships.filter(s=>open(s)&&s.wh).length;
+ if(!whs.length)return `<div class="sec">Warehouse overview</div><div class="kpis"><div class="k a"><small>NOT ASSIGNED</small><b>${noWh}</b><small>open shipments without a warehouse</small></div></div>`;
+ const chart=colChart(st.map(x=>({l:x.w.name,c:x.u})),WKS,WC,60);
+ const space=st.map(x=>{const free=Math.max(0,x.cap-x.stock-x.tot),over=x.stock+x.tot-x.cap;return `<div><b>${esc(x.w.name)} · ${x.cap.toLocaleString()} capacity</b>${stackBar([["Stock",x.stock,"var(--grn)"],["Incoming",x.tot,"var(--blue)"],["Free",free,"#c9d1e3"]])}${over>0?`<div class="bad">Over capacity by ${over.toLocaleString()}</div>`:""}</div>`}).join("");
+ const by=[...whs.map(w=>[w.name,ships.filter(s=>s.wh===w.name)]),["Not assigned",ships.filter(s=>!s.wh&&open(s))]].map(([n,w])=>`<div><b>${esc(n)} · ${w.length}</b>${stackBar(ST.map(x=>[x,w.filter(s=>s.status===x).length,SC[x]]))}</div>`).join("");
+ return `<div class="sec">Warehouse overview</div><div class="kpis"><div class="k"><small>WAREHOUSES</small><b>${whs.length}</b></div><div class="k"><small>CAPACITY</small><b>${cap.toLocaleString()}</b><small>units</small></div><div class="k g"><small>CURRENT STOCK</small><b>${stock.toLocaleString()}</b><small>${cap?Math.round(stock/cap*100):0}% of capacity</small></div><div class="k"><small>INCOMING</small><b>${inc.toLocaleString()}</b><small>units, ${assigned} shipments assigned</small></div><div class="k ${noWh?"r":"g"}"><small>NOT ASSIGNED</small><b>${noWh}</b><small>open shipments</small></div></div>
+ <div class="grid"><div class="card"><h3>Incoming units by warehouse</h3><div class="chart">${chart}</div>${pills(WKS,WC)}</div><div class="card"><h3>Space by warehouse</h3>${space}<div class="leg"><span style="background:var(--grn);color:#fff">Stock</span><span style="background:var(--blue);color:#fff">Incoming</span><span style="background:#c9d1e3">Free</span></div></div></div>
+ <div class="card"><h3>Shipments by warehouse and status</h3>${by}<div class="leg"><span style="background:var(--grn);color:#fff">Arrived</span><span style="background:var(--blue);color:#fff">On Sea</span><span style="background:var(--amb)">Yet to dispatch / In process</span></div></div>`}
+function warehouses(){return whDash()+'<div class="sec">Warehouse details</div>'+warehouseCards()}
+
+const MP=["#2457f5","#7a3ee0","#007f6d","#e59a1f","#d92d20","#0ea5c6","#98a2b3"],NCK="Non-CKD parts";
+const modelOf=s=>/^CKD/.test(s.type)?((s.model||"").trim()||"Unspecified"):NCK;
+function models(l){const g={};l.forEach(s=>{const k=modelOf(s);(g[k]=g[k]||[]).push(s)});const ks=Object.keys(g).sort((a,b)=>U(g[b])-U(g[a])||g[b].length-g[a].length),col={};ks.forEach((k,i)=>col[k]=MP[Math.min(i,MP.length-1)]);return{g,ks,col}}
+function modelSection(l){
+ const{g,ks,col}=models(l);if(!ks.length)return '<p class="mut">No data</p>';
+ const veh=ks.filter(k=>k!==NCK),mu=Math.max(1,...ks.map(k=>U(g[k]))),WL=["1-7","8-14","15-21","22+"];
+ const rows=ks.map(k=>`<div class="row" style="grid-template-columns:110px 1fr 200px"><span>${esc(k)}</span><div class="trk"><div style="width:${U(g[k])/mu*100}%;background:${col[k]}"></div></div><span>${k===NCK?"":U(g[k]).toLocaleString()+" units · "}${g[k].length} shipment${g[k].length==1?"":"s"}</span></div>`).join("");
+ const wc={};l.filter(s=>s.eta&&/^CKD/.test(s.type)).forEach(s=>{const key=s.eta.slice(0,7)+wk(s.eta);(wc[key]=wc[key]||{l:monLbl(s.eta.slice(0,7)).slice(0,3)+" "+WL[wk(s.eta)],c:{}}).c[modelOf(s)]=((wc[key].c[modelOf(s)])||0)+(+s.units||0)});
+ const wcols=Object.keys(wc).sort().map(k=>wc[k]);
+ const st=ks.map(k=>`<div><b>${esc(k)} · ${g[k].length}</b>${stackBar(ST.map(x=>[x,g[k].filter(s=>s.status===x).length,SC[x]]))}</div>`).join("");
+ const po=ks.map(k=>{const c=g[k].filter(hasPO).length,n=g[k].length;return `<div class="row" style="grid-template-columns:130px 1fr 90px"><span>${esc(k)}</span><div class="trk"><div style="width:${c/n*100}%"></div></div><span>${c} of ${n}</span></div>`}).join("");
+ return `<div class="kpis">${ks.slice(0,5).map(k=>`<div class="k"><small style="color:${col[k]};font-weight:700">${esc(k)}</small><b>${k===NCK?g[k].length:U(g[k]).toLocaleString()}</b><small>${k===NCK?"shipments":"units · "+g[k].length+" shipment"+(g[k].length==1?"":"s")}</small></div>`).join("")}</div>
+ <div class="grid"><div class="card"><h3>Units by model</h3>${rows}<p class="mut">Units count CKD, CKD-TH and CKD-DG shipments. Non-CKD parts are counted as shipments.</p></div>
+ <div class="card"><h3>Vehicle units by arrival week and model</h3><div class="chart">${colChart(wcols,veh,col,46)||'<span class="mut">No data</span>'}</div>${pills(veh,col)}</div></div>
+ <div class="grid"><div class="card"><h3>Shipments by model and status</h3>${st}<div class="leg"><span style="background:var(--grn);color:#fff">Arrived</span><span style="background:var(--blue);color:#fff">On Sea</span><span style="background:var(--amb)">Yet to dispatch / In process</span></div></div>
+ <div class="card"><h3>POs created by model</h3>${po}</div></div>`}
+function clearanceDash(){const l=view(),{g,ks}=models(l);
+ const by=ks.map(k=>`<div><b>${esc(k)} · ${g[k].length}</b>${stackBar(CLS.map(c=>[c,g[k].filter(s=>cst(s)===c).length,CC[c]]))}</div>`).join("");
+ return clearanceCore()+`<div class="card"><h3>Shipments by model and clearance status</h3>${by}${pills(CLS,CC)}</div>`}
+const TEAMN={plan:"Import Planning",clr:"Clearance",wh:"Warehouse",store:"C&T Store",admin:"Admin",view:"Viewer"};
+const TEAMS=[["plan","Import Planning"],["clr","Clearance"],["wh","Warehouse"],["store","C&T Store"]];
+const isP=()=>!ro&&(role==="plan"||role==="admin"),isW=()=>!ro&&(role==="wh"||role==="admin");
+const authorName=()=>(me.name||"User")+" ("+TEAMN[role]+")";
+function setRole(){if(!me)return;if(me.is_admin){role="admin";ro=false}else{role=me.team;ro=me.level!=="edit"}}
+const unl=()=>!!me&&!me.is_admin&&ro;
+function note(){
+ if(tab==="arr"||tab==="clr"||tab==="acc")return"";
+ let t;
+ if(tab==="wh")t=isW()?"You can edit this tab: add warehouses and update capacity and stock.":"Read only. The Warehouse team edits this tab.";
+ else if(ro)t="Read only. You can view every tab but not change data.";
+ else t="You can edit: "+({admin:"all columns",plan:"Import Planning columns (blue)",clr:"Clearance columns (purple)",wh:"the Warehouse column (green)",store:"nothing on this sheet"})[role]+". Other columns are read only.";
+ return `<p class="lg">${esc(t)}${unl()?(me.requested_at?" Request sent. The admin will see it.":' <button id="req">Request edit access</button>'):""}</p>`}
+const teamSel=(id,v,at)=>`<select ${at}="${esc(id)}">${TEAMS.map(([k,n])=>`<option value="${k}" ${k===v?"selected":""}>${n}</option>`).join("")}</select>`;
+const lvlSel=(id,v)=>`<select data-cl="${esc(id)}">${[["none","No access"],["view","Can view"],["edit","Can edit"]].map(([k,n])=>`<option value="${k}" ${k===v?"selected":""}>${n}</option>`).join("")}</select>`;
+function accessPage(){
+ const others=acc.filter(a=>a.id!==me.id).sort((a,b)=>(!!b.requested_at&&b.level!=="edit")-(!!a.requested_at&&a.level!=="edit")||String(a.name).localeCompare(String(b.name)));
+ const rows=others.map(a=>`<tr><td><b>${esc(a.name||"")}</b><div class="mut">${esc(a.email||"")}</div></td><td>${teamSel(a.id,a.team,"data-ct")}</td><td>${lvlSel(a.id,a.level)}</td><td>${a.level==="none"?'<span class="pill r">Waiting for approval</span>':a.requested_at&&a.level!=="edit"?'<span class="pill r">Asked for edit access</span>':""}</td></tr>`).join("");
+ return `<div class="sec">Manage access</div>
+ <div class="card"><h3>How access works</h3><p>1. Share this page's link. Anyone can create an account, but new accounts see nothing until you approve them here.<br>2. Choose each person's team and set <b>Can view</b> or <b>Can edit</b>. <b>No access</b> blocks them again.<br>Everyone you approve can read every tab. Each team edits only its own coloured columns: Import Planning (blue), Clearance (purple), Warehouse (green). The database enforces this, not just the screen. You, as the admin, can edit everything.</p></div>
+ <div class="card"><h3>People (${others.length})</h3>${rows?`<div style="overflow:auto"><table class="tbl"><tr><th>Person</th><th>Team</th><th>Permission</th><th></th></tr>${rows}</table></div>`:'<p class="mut">Nobody else has signed up yet. Share the page link and they will appear here.</p>'}</div>`}
+function bindAcc(){
+ const on=(q,f)=>document.querySelectorAll(q).forEach(f);
+ const upd=async(id,patch)=>{const{data,error}=await sb.from("profiles").update(patch).eq("id",id).select("id");if(error||!data.length){err(error||new Error("Not allowed"));return}const x=acc.find(a=>a.id===id);x&&Object.assign(x,patch);sched();draw()};
+ on("[data-ct]",e=>e.onchange=()=>upd(e.dataset.ct,{team:e.value}));
+ on("[data-cl]",e=>e.onchange=()=>upd(e.dataset.cl,{level:e.value,requested_at:null}));
+ const rq=$("#req");if(rq)rq.onclick=askAccess}
+draw();start();
+</script>
+</body></html>
